@@ -83,7 +83,7 @@ final class VersionProvider
 
             yield $adjustedKey => [
                 \sprintf(
-                    ' %d',
+                    ' %s',
                     $value,
                 ),
             ];
@@ -97,7 +97,7 @@ final class VersionProvider
 
             yield $adjustedKey => [
                 \sprintf(
-                    '%d ',
+                    '%s ',
                     $value,
                 ),
             ];
@@ -111,7 +111,7 @@ final class VersionProvider
 
             yield $adjustedKey => [
                 \sprintf(
-                    ' %d ',
+                    ' %s ',
                     $value,
                 ),
             ];
