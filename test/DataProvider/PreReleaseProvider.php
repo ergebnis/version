@@ -24,32 +24,32 @@ final class PreReleaseProvider
     public static function invalid(): \Generator
     {
         $values = [
-            '', // use named constructor to create an empty pre-release
-            '0123',
-            '0123.0123',
-            'alpha_beta',
-            'alpha.',
-            'alpha..',
-            'alpha..1',
-            'alpha...1',
-            'alpha....1',
-            'alpha.....1',
-            'alpha......1',
-            'alpha.......1',
-            '-1.0.3-gamma+b7718',
-            '+justmeta',
-            '9.8.7+meta+meta',
-            '9.8.7-whatever+meta+meta',
-            '99999999999999999999999.999999999999999999.99999999999999999----RC-SNAPSHOT.12.09.1--------------------------------..12',
+            'build-metadata-only' => '+justmeta',
+            'empty' => '',
+            'five-consecutive-dots' => 'alpha.....1',
+            'four-consecutive-dots' => 'alpha....1',
+            'identifier-with-underscore' => 'alpha_beta', // use named constructor to create an empty pre-release
+            'numeric-identifier-with-leading-zero' => '0123',
+            'numeric-identifiers-with-leading-zeros' => '0123.0123',
+            'seven-consecutive-dots' => 'alpha.......1',
+            'six-consecutive-dots' => 'alpha......1',
+            'three-consecutive-dots' => 'alpha...1',
+            'trailing-dot' => 'alpha.',
+            'two-consecutive-dots' => 'alpha..1',
+            'two-trailing-dots' => 'alpha..',
+            'version-with-consecutive-dots' => '99999999999999999999999.999999999999999999.99999999999999999----RC-SNAPSHOT.12.09.1--------------------------------..12',
+            'version-with-leading-hyphen-and-build-metadata' => '-1.0.3-gamma+b7718',
+            'version-with-pre-release-and-two-build-metadata' => '9.8.7-whatever+meta+meta',
+            'version-with-two-build-metadata' => '9.8.7+meta+meta',
         ];
 
-        foreach ($values as $value) {
-            yield $value => [
+        foreach ($values as $key => $value) {
+            yield $key => [
                 $value,
             ];
         }
 
-        foreach (self::valuesOrderedByPrecedence() as $key => $value) {
+        foreach (self::valuesOrderedByPrecedence() as [$key, $value]) {
             $adjustedKey = \sprintf(
                 '%s-with-leading-space',
                 $key,
@@ -63,7 +63,7 @@ final class PreReleaseProvider
             ];
         }
 
-        foreach (self::valuesOrderedByPrecedence() as $key => $value) {
+        foreach (self::valuesOrderedByPrecedence() as [$key, $value]) {
             $adjustedKey = \sprintf(
                 '%s-with-trailing-space',
                 $key,
@@ -77,7 +77,7 @@ final class PreReleaseProvider
             ];
         }
 
-        foreach (self::valuesOrderedByPrecedence() as $key => $value) {
+        foreach (self::valuesOrderedByPrecedence() as [$key, $value]) {
             $adjustedKey = \sprintf(
                 '%s-with-leading-and-trailing-space',
                 $key,
@@ -100,8 +100,8 @@ final class PreReleaseProvider
      */
     public static function valid(): \Generator
     {
-        foreach (self::valuesOrderedByPrecedence() as $value) {
-            yield $value => [
+        foreach (self::valuesOrderedByPrecedence() as [$key, $value]) {
+            yield $key => [
                 $value,
             ];
         }
@@ -117,15 +117,15 @@ final class PreReleaseProvider
         $count = \count($values);
 
         for ($i = 0; $count - 1 > $i; ++$i) {
-            $value = $values[$i];
+            [$valueKey, $value] = $values[$i];
 
             for ($j = $i + 1; $count > $j; ++$j) {
-                $otherValue = $values[$j];
+                [$otherValueKey, $otherValue] = $values[$j];
 
                 $key = \sprintf(
                     '%s-less-than-%s',
-                    $value,
-                    $otherValue,
+                    $valueKey,
+                    $otherValueKey,
                 );
 
                 yield $key => [
@@ -147,15 +147,15 @@ final class PreReleaseProvider
         $count = \count($values);
 
         for ($i = 0; $count - 1 > $i; ++$i) {
-            $value = $values[$i];
+            [$valueKey, $value] = $values[$i];
 
             for ($j = $i + 1; $count > $j; ++$j) {
-                $otherValue = $values[$j];
+                [$otherValueKey, $otherValue] = $values[$j];
 
                 $key = \sprintf(
                     '%s-greater-than-%s',
-                    $value,
-                    $otherValue,
+                    $valueKey,
+                    $otherValueKey,
                 );
 
                 yield $key => [
@@ -173,28 +173,79 @@ final class PreReleaseProvider
      * @see https://semver.org/#spec-item-11
      * @see https://www.sfu.ca/sasdoc/sashtml/proc/z1epts.htm
      *
-     * @return list<string>
+     * @return list<array{0: string, 1: string}>
      */
     private static function valuesOrderedByPrecedence(): array
     {
         return [
-            '---R-S.12.9.1--.12',
-            '---RC-SNAPSHOT.12.9.1--.12',
-            '0A.is.legal',
-            'DEV-SNAPSHOT',
-            'SNAPSHOT-123',
-            'alpha',
-            'alpha.1',
-            'alpha.1227',
-            'alpha.beta',
-            'alpha.beta.1',
-            'alpha-a.b-c-somethinglong',
-            'alpha0.valid',
-            'beta',
-            'beta.2',
-            'beta.11',
-            'prerelease',
-            'rc.1',
+            [
+                'leading-hyphens-short',
+                '---R-S.12.9.1--.12',
+            ],
+            [
+                'leading-hyphens',
+                '---RC-SNAPSHOT.12.9.1--.12',
+            ],
+            [
+                'alphanumeric-identifier-with-leading-zero',
+                '0A.is.legal',
+            ],
+            [
+                'uppercase-with-hyphen',
+                'DEV-SNAPSHOT',
+            ],
+            [
+                'uppercase-with-hyphen-and-digits',
+                'SNAPSHOT-123',
+            ],
+            [
+                'alpha-only',
+                'alpha',
+            ],
+            [
+                'alpha-with-numeric-identifier',
+                'alpha.1',
+            ],
+            [
+                'alpha-with-four-digit-numeric-identifier',
+                'alpha.1227',
+            ],
+            [
+                'alpha-with-alphanumeric-identifier',
+                'alpha.beta',
+            ],
+            [
+                'alpha-with-alphanumeric-and-numeric-identifiers',
+                'alpha.beta.1',
+            ],
+            [
+                'identifiers-with-hyphens',
+                'alpha-a.b-c-somethinglong',
+            ],
+            [
+                'alphanumeric-identifier-ending-in-digit',
+                'alpha0.valid',
+            ],
+            [
+                'beta-only',
+                'beta',
+            ],
+            [
+                'beta-with-numeric-identifier',
+                'beta.2',
+            ],
+            [
+                'beta-with-two-digit-numeric-identifier',
+                'beta.11',
+            ],
+            [
+                'single-word',
+                'prerelease',
+            ],
+            [
+                'release-candidate',
+                'rc.1',
+            ],
         ];
     }
 }

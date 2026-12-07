@@ -24,23 +24,23 @@ final class BuildMetaDataProvider
     public static function invalid(): \Generator
     {
         $values = [
-            'meta+meta',
-            'whatever+meta+meta',
+            'plus-sign-between-identifiers' => 'meta+meta',
+            'two-plus-signs-between-identifiers' => 'whatever+meta+meta',
         ];
 
-        foreach ($values as $value) {
-            yield $value => [
+        foreach ($values as $key => $value) {
+            yield $key => [
                 $value,
             ];
         }
 
-        foreach (self::values() as $value) {
-            $key = \sprintf(
+        foreach (self::values() as $key => $value) {
+            $adjustedKey = \sprintf(
                 '%s-with-leading-space',
-                $value,
+                $key,
             );
 
-            yield $key => [
+            yield $adjustedKey => [
                 \sprintf(
                     ' %s',
                     $value,
@@ -48,13 +48,13 @@ final class BuildMetaDataProvider
             ];
         }
 
-        foreach (self::values() as $value) {
-            $key = \sprintf(
+        foreach (self::values() as $key => $value) {
+            $adjustedKey = \sprintf(
                 '%s-with-trailing-space',
-                $value,
+                $key,
             );
 
-            yield $key => [
+            yield $adjustedKey => [
                 \sprintf(
                     '%s ',
                     $value,
@@ -62,13 +62,13 @@ final class BuildMetaDataProvider
             ];
         }
 
-        foreach (self::values() as $value) {
-            $key = \sprintf(
+        foreach (self::values() as $key => $value) {
+            $adjustedKey = \sprintf(
                 '%s-with-leading-and-trailing-space',
-                $value,
+                $key,
             );
 
-            yield $key => [
+            yield $adjustedKey => [
                 \sprintf(
                     ' %s ',
                     $value,
@@ -85,28 +85,28 @@ final class BuildMetaDataProvider
      */
     public static function valid(): \Generator
     {
-        foreach (self::values() as $value) {
-            yield $value => [
+        foreach (self::values() as $key => $value) {
+            yield $key => [
                 $value,
             ];
         }
     }
 
     /**
-     * @return list<string>
+     * @return array<string, string>
      */
     private static function values(): array
     {
         return [
-            'meta',
-            'meta-valid',
-            'build.1-aef.1-its-okay',
-            'build.1',
-            'build.123',
-            'build.1848',
-            'beta',
-            '788',
-            '0.build.1-rc.10000aaa-kk-0.1',
+            'build-number-with-four-digits' => 'build.1848',
+            'build-number-with-one-digit' => 'build.1',
+            'build-number-with-three-digits' => 'build.123',
+            'identifier-with-hyphen' => 'meta-valid',
+            'identifiers-with-hyphens' => 'build.1-aef.1-its-okay',
+            'numeric' => '788',
+            'numeric-identifier-with-leading-zero' => '0.build.1-rc.10000aaa-kk-0.1',
+            'pre-release-word' => 'beta',
+            'single-identifier' => 'meta',
         ];
     }
 }
