@@ -57,7 +57,7 @@ final class PreReleaseProvider
 
             yield $adjustedKey => [
                 \sprintf(
-                    ' %d',
+                    ' %s',
                     $value,
                 ),
             ];
@@ -71,7 +71,7 @@ final class PreReleaseProvider
 
             yield $adjustedKey => [
                 \sprintf(
-                    '%d ',
+                    '%s ',
                     $value,
                 ),
             ];
@@ -85,7 +85,7 @@ final class PreReleaseProvider
 
             yield $adjustedKey => [
                 \sprintf(
-                    ' %d ',
+                    ' %s ',
                     $value,
                 ),
             ];
