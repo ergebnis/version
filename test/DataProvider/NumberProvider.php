@@ -123,16 +123,15 @@ final class NumberProvider extends DataProvider\AbstractProvider
      */
     public static function valuesWhereFirstValueIsLessThanSecondValue(): \Generator
     {
-        foreach (self::values() as $valueOne) {
+        foreach (self::values() as $key => $valueOne) {
             $valueTwo = $valueOne + 1;
 
-            $key = \sprintf(
-                '%d-less-than-%d',
-                $valueOne,
-                $valueTwo,
+            $adjustedKey = \sprintf(
+                '%s-less-than-its-successor',
+                $key,
             );
 
-            yield $key => [
+            yield $adjustedKey => [
                 (string) $valueOne,
                 (string) $valueTwo,
             ];
@@ -144,16 +143,16 @@ final class NumberProvider extends DataProvider\AbstractProvider
      */
     public static function valuesWhereFirstValueIsGreaterThanSecondValue(): \Generator
     {
-        foreach (self::values() as $valueTwo) {
+        foreach (self::values() as $key => $valueTwo) {
             $valueOne = $valueTwo + 1;
 
-            $key = \sprintf(
-                '%d-greater-than-%d',
-                $valueOne,
-                $valueTwo,
+            $adjustedKey = \sprintf(
+                'successor-of-%s-greater-than-%s',
+                $key,
+                $key,
             );
 
-            yield $key => [
+            yield $adjustedKey => [
                 (string) $valueOne,
                 (string) $valueTwo,
             ];
