@@ -1,9 +1,0 @@
-{
-  "symbol-whitelist": [
-    "bcadd",
-    "bool",
-    "int",
-    "self",
-    "string"
-  ]
-}
