@@ -392,6 +392,7 @@ final class VersionProvider
 
         foreach ($values as $valuesWithBuildMetaData) {
             $keys = \array_keys($valuesWithBuildMetaData);
+
             $values = \array_values($valuesWithBuildMetaData);
 
             $count = \count($values);
